@@ -104,6 +104,7 @@ if uploaded_file is not None:
                 results = model.predict(
                     source=np.array(image),
                     conf=confidence,
+                    imgsz=640,
                     device="cpu",
                     verbose=False
                 )
