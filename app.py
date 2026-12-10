@@ -325,7 +325,50 @@ else:
     st.info(
         "Hãy tải ảnh lá lúa lên để bắt đầu phân tích."
     )
+# =====================================
+# HƯỚNG DẪN QUẢN LÝ BỆNH
+# =====================================
 
+st.divider()
+
+st.header("📚 CẨM NANG PHÒNG TRỪ BỆNH LÚA")
+
+with st.expander("🍂 1. Bệnh đạo ôn (Rice Blast)"):
+
+    st.markdown("""
+    **Dấu hiệu nhận biết:**
+    - Vết bệnh trên lá thường có hình thoi.
+    - Vết bệnh có tâm màu xám, viền nâu.
+    - Bệnh nặng có thể làm lá khô và cháy từng vùng.
+
+    **Biện pháp quản lý:**
+    - Sử dụng giống lúa có khả năng kháng bệnh phù hợp.
+    - Bón phân cân đối, tránh thừa đạm.
+    - Thăm đồng thường xuyên để phát hiện sớm.
+    - Khi cần sử dụng thuốc, chọn thuốc được phép
+      sử dụng và tuân thủ hướng dẫn trên nhãn.
+    """)
+
+with st.expander("🌿 2. Bệnh đốm nâu (Brown Spot)"):
+
+    st.markdown("""
+    **Dấu hiệu nhận biết:**
+    - Xuất hiện các đốm tròn hoặc bầu dục màu nâu.
+    - Vết bệnh có thể xuất hiện trên nhiều vị trí của lá.
+    - Bệnh có thể phát triển mạnh khi cây lúa sinh trưởng kém.
+
+    **Biện pháp quản lý:**
+    - Sử dụng giống và hạt giống khỏe mạnh.
+    - Bón phân cân đối, bổ sung dinh dưỡng phù hợp.
+    - Quản lý nước và cải thiện điều kiện canh tác.
+    - Theo dõi đồng ruộng và xử lý theo khuyến cáo
+      của cơ quan bảo vệ thực vật địa phương.
+    """)
+
+st.info(
+    "Lưu ý: Kết quả AI chỉ mang tính hỗ trợ nhận diện, "
+    "không thay thế chẩn đoán của cán bộ chuyên môn."
+)
 # =====================================
 # FOOTER
 # =====================================
