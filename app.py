@@ -192,52 +192,12 @@ def load_model():
 
 if "history" not in st.session_state:
     st.session_state.history = []
+
 # =====================================
 # PAGE 1: HOME
 # =====================================
 
 if nav == "🏠 Trang chủ":
-    # =====================================
-# DONATE
-# =====================================
-
-st.markdown("""
-<div style="
-    background:linear-gradient(120deg,#14532d,#1d4ed8);
-    padding:20px;
-    border-radius:15px;
-    margin-bottom:20px;
-    text-align:center;
-">
-    <h3>☕ ỦNG HỘ SMART RICE AI</h3>
-    <p>Cảm ơn bạn đã góp phần duy trì và phát triển dự án!</p>
-</div>
-""", unsafe_allow_html=True)
-
-donate_col1, donate_col2 = st.columns([1, 2])
-
-with donate_col1:
-    qr_path = Path(__file__).parent / "donate_qr.jpg"
-
-    if qr_path.exists():
-        st.image(
-            str(qr_path),
-            caption="Quét mã QR để ủng hộ",
-            use_container_width=True
-        )
-
-with donate_col2:
-    st.markdown("""
-    ### 💚 Thông tin chuyển khoản
-
-    **Ngân hàng:** MB Bank
-
-    **Số tài khoản:** `0375563556`
-
-    **Chủ tài khoản:** Nguyễn Duy Trường
-
-    Cảm ơn sự ủng hộ của bạn!
-    """)
 
     st.markdown(
         '<div class="section-title">🌱 Các loại bệnh có thể nhận diện</div>',
@@ -278,6 +238,51 @@ with donate_col2:
         st.session_state["menu_page"] = "🔍 Nhận diện"
         st.rerun()
 
+    # =====================================
+    # DONATE - CUỐI TRANG CHỦ
+    # =====================================
+
+    st.divider()
+
+    st.markdown("""
+    <div style="
+        background:linear-gradient(120deg,#14532d,#1d4ed8);
+        padding:20px;
+        border-radius:15px;
+        margin-bottom:20px;
+        text-align:center;
+    ">
+        <h3>☕ ỦNG HỘ SMART RICE AI</h3>
+        <p>Cảm ơn bạn đã góp phần duy trì và phát triển dự án!</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    donate_col1, donate_col2 = st.columns([1, 2])
+
+    with donate_col1:
+        qr_path = Path(__file__).parent / "donate_qr.jpg"
+
+        if qr_path.exists():
+            st.image(
+                str(qr_path),
+                caption="Quét mã QR để ủng hộ",
+                use_container_width=True
+            )
+        else:
+            st.warning("Chưa tìm thấy ảnh donate_qr.jpg")
+
+    with donate_col2:
+        st.markdown("""
+        ### 💚 Thông tin chuyển khoản
+
+        **Ngân hàng:** MB Bank
+
+        **Số tài khoản:** `0375563556`
+
+        **Chủ tài khoản:** Nguyễn Duy Trường
+
+        Cảm ơn sự ủng hộ của bạn!
+        """)
 
 # =====================================
 # PAGE 2: DETECTION
