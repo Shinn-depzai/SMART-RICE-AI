@@ -22,8 +22,12 @@ MODEL_PATH = Path(__file__).parent / "best.pt"
 # TẢI MODEL YOLO
 # ==============================
 
+import hashlib
+
 @st.cache_resource
 def load_model():
+    model_hash = hashlib.sha256(MODEL_PATH.read_bytes()).hexdigest()
+    st.write("MODEL SHA256:", model_hash)
     return YOLO(str(MODEL_PATH))
 
 
