@@ -189,7 +189,8 @@ st.markdown("""
 def load_model():
     return YOLO(str(MODEL_PATH))
 
-
+if "history" not in st.session_state:
+    st.session_state.history = []
 # =====================================
 # PAGE 1: HOME
 # =====================================
