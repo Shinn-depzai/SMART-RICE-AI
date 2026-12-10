@@ -21,10 +21,12 @@ MODEL_PATH = Path(__file__).parent / "best.pt"
 # CUSTOM CSS - GIAO DIỆN
 # =====================================
 
+
 st.markdown("""
 <style>
     .stApp {
-        background-color: #f4f8f3;
+        background: #ffffff;
+        color: #111827;
     }
 
     .main .block-container {
@@ -33,69 +35,116 @@ st.markdown("""
         padding-bottom: 3rem;
     }
 
+    /* HEADER */
     .hero {
-        background: linear-gradient(120deg, #14532d, #22a06b);
-        padding: 35px 30px;
+        background: linear-gradient(120deg, #111827, #14532d, #2563eb);
+        padding: 38px 32px;
         border-radius: 20px;
-        color: white;
-        margin-bottom: 25px;
+        color: #ffffff;
+        margin-bottom: 28px;
+        border: 1px solid #26364a;
+        box-shadow: 0 8px 28px rgba(37, 99, 235, 0.15);
     }
 
     .hero h1 {
-        color: white;
-        font-size: 38px;
-        margin-bottom: 8px;
+        color: #ffffff;
+        font-size: 40px;
+        font-weight: 800;
     }
 
     .hero p {
-        color: #e5f5e9;
+        color: #e5e7eb;
         font-size: 16px;
     }
 
+    /* HEADINGS */
+    h1, h2, h3, p, label {
+        color: #111827;
+    }
+
     .section-title {
-        color: #166534;
+        color: #15803d;
         font-size: 23px;
-        font-weight: 700;
+        font-weight: 800;
         margin-top: 15px;
     }
 
+    /* DISEASE CARDS */
     .disease-card {
-        background: white;
-        border: 1px solid #dce9dc;
+        background: #ffffff;
+        border: 1px solid #dbeafe;
+        border-left: 5px solid #15803d;
         border-radius: 15px;
-        padding: 20px;
-        min-height: 130px;
+        padding: 22px;
+        min-height: 135px;
+        box-shadow: 0 4px 15px rgba(17, 24, 39, 0.06);
     }
 
     .disease-card h3 {
-        color: #166534;
-        margin-top: 0;
+        color: #15803d;
     }
 
     .disease-card p {
-        color: #526354;
+        color: #374151;
     }
 
+    /* BUTTON */
     div.stButton > button {
-        background-color: #15803d;
+        background: linear-gradient(100deg, #15803d, #2563eb);
         color: white;
-        border-radius: 10px;
         border: none;
+        border-radius: 10px;
         min-height: 48px;
         font-weight: 700;
-        width: 100%;
+        transition: 0.2s;
     }
 
     div.stButton > button:hover {
-        background-color: #166534;
+        background: linear-gradient(100deg, #166534, #1d4ed8);
         color: white;
+        box-shadow: 0 5px 18px rgba(37, 99, 235, 0.2);
     }
 
+    /* UPLOADER */
+    [data-testid="stFileUploader"] {
+        background: #f8fafc;
+        border: 1px dashed #2563eb;
+        border-radius: 14px;
+        padding: 15px;
+    }
+
+    /* METRICS */
+    [data-testid="stMetric"] {
+        background: #f8fafc;
+        border: 1px solid #dbeafe;
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    [data-testid="stMetricValue"] {
+        color: #15803d;
+        font-weight: 800;
+    }
+
+    /* EXPANDER */
+    [data-testid="stExpander"] {
+        background: #ffffff;
+        border: 1px solid #dbeafe;
+        border-radius: 12px;
+    }
+
+    /* SLIDER */
+    [data-testid="stSlider"] [role="slider"] {
+        background: #15803d;
+    }
+
+    /* FOOTER */
     footer {
         visibility: hidden;
     }
 </style>
 """, unsafe_allow_html=True)
+
 
 # =====================================
 # LOAD MODEL
