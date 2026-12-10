@@ -166,7 +166,38 @@ nav = st.radio(
 
 st.divider()
 
+
 # =====================================
+# HEADER
+# =====================================
+
+st.markdown("""
+<div class="hero">
+    <h1>🌾 SMART RICE AI</h1>
+    <p>HỆ THỐNG NHẬN DIỆN BỆNH TRÊN LÁ LÚA
+    BẰNG TRÍ TUỆ NHÂN TẠO</p>
+    <p>Phát hiện và hỗ trợ nhận biết bệnh đạo ôn,
+    bệnh đốm nâu trên lá lúa.</p>
+</div>
+""", unsafe_allow_html=True)
+
+
+# =====================================
+# LOAD MODEL
+# =====================================
+
+@st.cache_resource
+def load_model():
+    return YOLO(str(MODEL_PATH))
+
+if "history" not in st.session_state:
+    st.session_state.history = []
+# =====================================
+# PAGE 1: HOME
+# =====================================
+
+if nav == "🏠 Trang chủ":
+    # =====================================
 # DONATE
 # =====================================
 
@@ -207,36 +238,6 @@ with donate_col2:
 
     Cảm ơn sự ủng hộ của bạn!
     """)
-# =====================================
-# HEADER
-# =====================================
-
-st.markdown("""
-<div class="hero">
-    <h1>🌾 SMART RICE AI</h1>
-    <p>HỆ THỐNG NHẬN DIỆN BỆNH TRÊN LÁ LÚA
-    BẰNG TRÍ TUỆ NHÂN TẠO</p>
-    <p>Phát hiện và hỗ trợ nhận biết bệnh đạo ôn,
-    bệnh đốm nâu trên lá lúa.</p>
-</div>
-""", unsafe_allow_html=True)
-
-
-# =====================================
-# LOAD MODEL
-# =====================================
-
-@st.cache_resource
-def load_model():
-    return YOLO(str(MODEL_PATH))
-
-if "history" not in st.session_state:
-    st.session_state.history = []
-# =====================================
-# PAGE 1: HOME
-# =====================================
-
-if nav == "🏠 Trang chủ":
 
     st.markdown(
         '<div class="section-title">🌱 Các loại bệnh có thể nhận diện</div>',
