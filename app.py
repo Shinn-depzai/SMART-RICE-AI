@@ -567,6 +567,7 @@ elif nav == "ℹ️ Giới thiệu":
     )
 
 
+
 # =====================================
 # FOOTER
 # =====================================
@@ -574,9 +575,16 @@ elif nav == "ℹ️ Giới thiệu":
 st.divider()
 
 st.markdown("""
-<div style="text-align:center; color:#94A3B8; padding:15px;">
+<div style="
+    text-align:center;
+    color:#94A3B8;
+    padding:20px 15px;
+    line-height:1.8;
+">
     <b>🌾 SMART RICE AI</b><br>
     YOLO11 | Rice Leaf Disease Detection<br>
-    Công cụ hỗ trợ nhận diện bệnh trên lá lúa
+    Công cụ hỗ trợ nhận diện bệnh trên lá lúa<br>
+    © 2026 SMART RICE AI. All rights reserved.<br>
+    Developed by Nguyễn Duy Trường.
 </div>
 """, unsafe_allow_html=True)
