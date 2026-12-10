@@ -193,32 +193,12 @@ st.markdown("""
 # NAVIGATION BAR
 # =====================================
 
-st.markdown("""
-<div style="
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:12px;
-    background:#111827;
-    border:1px solid #334155;
-    padding:16px;
-    border-radius:14px;
-    margin-bottom:25px;
-">
-    <a href="#trang-chu" style="color:#4ADE80;text-decoration:none;font-weight:bold;">
-        🏠 Trang chủ
-    </a>
-    <a href="#nhan-dien" style="color:#60A5FA;text-decoration:none;font-weight:bold;">
-        🔍 Nhận diện
-    </a>
-    <a href="#cam-nang" style="color:#4ADE80;text-decoration:none;font-weight:bold;">
-        📚 Cẩm nang
-    </a>
-    <a href="#gioi-thieu" style="color:#60A5FA;text-decoration:none;font-weight:bold;">
-        ℹ️ Giới thiệu
-    </a>
-</div>
-""", unsafe_allow_html=True)
+nav = st.radio(
+    "MENU",
+    ["🏠 Trang chủ", "🔍 Nhận diện", "📚 Cẩm nang", "ℹ️ Giới thiệu"],
+    horizontal=True,
+    label_visibility="collapsed"
+)
 
 # =====================================
 # LOAD MODEL
