@@ -2,13 +2,12 @@
 from pathlib import Path
 
 import streamlit as st
-import numpy as np
 from PIL import Image
 from ultralytics import YOLO
 
-# ==============================
-# CẤU HÌNH WEBSITE
-# ==============================
+# =====================================
+# CONFIGURATION
+# =====================================
 
 st.set_page_config(
     page_title="SMART RICE AI",
@@ -18,55 +17,179 @@ st.set_page_config(
 
 MODEL_PATH = Path(__file__).parent / "best.pt"
 
-# ==============================
-# TẢI MODEL YOLO
-# ==============================
+# =====================================
+# CUSTOM CSS - GIAO DIỆN
+# =====================================
+
+st.markdown("""
+<style>
+    .stApp {
+        background-color: #f4f8f3;
+    }
+
+    .main .block-container {
+        max-width: 1150px;
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+    }
+
+    .hero {
+        background: linear-gradient(120deg, #14532d, #22a06b);
+        padding: 35px 30px;
+        border-radius: 20px;
+        color: white;
+        margin-bottom: 25px;
+    }
+
+    .hero h1 {
+        color: white;
+        font-size: 38px;
+        margin-bottom: 8px;
+    }
+
+    .hero p {
+        color: #e5f5e9;
+        font-size: 16px;
+    }
+
+    .section-title {
+        color: #166534;
+        font-size: 23px;
+        font-weight: 700;
+        margin-top: 15px;
+    }
+
+    .disease-card {
+        background: white;
+        border: 1px solid #dce9dc;
+        border-radius: 15px;
+        padding: 20px;
+        min-height: 130px;
+    }
+
+    .disease-card h3 {
+        color: #166534;
+        margin-top: 0;
+    }
+
+    .disease-card p {
+        color: #526354;
+    }
+
+    div.stButton > button {
+        background-color: #15803d;
+        color: white;
+        border-radius: 10px;
+        border: none;
+        min-height: 48px;
+        font-weight: 700;
+        width: 100%;
+    }
+
+    div.stButton > button:hover {
+        background-color: #166534;
+        color: white;
+    }
+
+    footer {
+        visibility: hidden;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+# =====================================
+# LOAD MODEL
+# =====================================
 
 @st.cache_resource
 def load_model():
     return YOLO(str(MODEL_PATH))
 
 
-# ==============================
-# GIAO DIỆN
-# ==============================
-
-st.title("🌾 SMART RICE AI")
-st.subheader("Hệ thống nhận diện bệnh trên lá lúa bằng trí tuệ nhân tạo")
+# =====================================
+# HEADER
+# =====================================
 
 st.markdown("""
-SMART RICE AI sử dụng mô hình YOLO11 để nhận diện hai loại bệnh:
+<div class="hero">
+    <h1>🌾 SMART RICE AI</h1>
+    <p>
+        HỆ THỐNG NHẬN DIỆN BỆNH TRÊN LÁ LÚA
+        BẰNG TRÍ TUỆ NHÂN TẠO
+    </p>
+    <p>
+        Phát hiện và hỗ trợ nhận biết bệnh đạo ôn,
+        bệnh đốm nâu trên lá lúa.
+    </p>
+</div>
+""", unsafe_allow_html=True)
 
-- **Rice Blast** – Bệnh đạo ôn
-- **Brown Spot** – Bệnh đốm nâu
-""")
+# =====================================
+# DISEASE INFORMATION
+# =====================================
+
+st.markdown(
+    '<div class="section-title">🌱 Các loại bệnh có thể nhận diện</div>',
+    unsafe_allow_html=True
+)
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.markdown("""
+    <div class="disease-card">
+        <h3>🍂 Rice Blast</h3>
+        <p><b>Bệnh đạo ôn</b></p>
+        <p>Hệ thống nhận diện các vùng có dấu hiệu
+        bệnh đạo ôn trên lá lúa.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+with col2:
+    st.markdown("""
+    <div class="disease-card">
+        <h3>🌿 Brown Spot</h3>
+        <p><b>Bệnh đốm nâu</b></p>
+        <p>Hệ thống nhận diện các vùng có dấu hiệu
+        bệnh đốm nâu trên lá lúa.</p>
+    </div>
+    """, unsafe_allow_html=True)
 
 st.divider()
 
-# ==============================
-# KIỂM TRA MODEL
-# ==============================
+# =====================================
+# MODEL CHECK
+# =====================================
 
 if not MODEL_PATH.exists():
     st.error("Không tìm thấy file best.pt!")
-    st.info("Hãy đặt best.pt cùng thư mục với app.py trên GitHub.")
+    st.info("Hãy đặt best.pt cùng thư mục với app.py.")
     st.stop()
 
 try:
-    with st.spinner("Đang tải mô hình YOLO11..."):
+    with st.spinner("Đang tải mô hình AI..."):
         model = load_model()
 
-    st.success("Mô hình AI đã sẵn sàng!")
+    st.success("Mô hình YOLO11 đã sẵn sàng!")
 
 except Exception as e:
     st.error("Không thể tải mô hình AI.")
     st.exception(e)
     st.stop()
 
+# =====================================
+# UPLOAD IMAGE
+# =====================================
 
-# ==============================
-# TÙY CHỈNH ĐỘ TIN CẬY
-# ==============================
+st.markdown(
+    '<div class="section-title">📷 Tải ảnh lá lúa</div>',
+    unsafe_allow_html=True
+)
+
+uploaded_file = st.file_uploader(
+    "Chọn ảnh lá lúa cần phân tích",
+    type=["jpg", "jpeg", "png"]
+)
 
 confidence = st.slider(
     "Ngưỡng tin cậy (Confidence)",
@@ -76,21 +199,15 @@ confidence = st.slider(
     step=0.05
 )
 
-# ==============================
-# TẢI ẢNH
-# ==============================
-
-uploaded_file = st.file_uploader(
-    "📷 Chọn ảnh lá lúa cần kiểm tra",
-    type=["jpg", "jpeg", "png"]
-)
+# =====================================
+# IMAGE ANALYSIS
+# =====================================
 
 if uploaded_file is not None:
 
     try:
         image = Image.open(uploaded_file).convert("RGB")
-        st.write("IMAGE SIZE:", image.size)
-        st.write("IMAGE MODE:", image.mode)
+
         st.subheader("Ảnh đầu vào")
         st.image(
             image,
@@ -102,6 +219,7 @@ if uploaded_file is not None:
 
             with st.spinner("AI đang phân tích ảnh..."):
 
+                # GIỮ NGUYÊN CÁCH NHẬN DIỆN ĐÃ KIỂM TRA
                 results = model.predict(
                     source=image,
                     conf=confidence,
@@ -112,8 +230,12 @@ if uploaded_file is not None:
 
             result = results[0]
 
-            # Ảnh đã nhận diện
+            # =================================
+            # ANNOTATED IMAGE
+            # =================================
+
             annotated = result.plot()
+
             annotated_image = Image.fromarray(
                 annotated[:, :, ::-1]
             )
@@ -127,25 +249,30 @@ if uploaded_file is not None:
                 use_container_width=True
             )
 
-            # Đếm số lượng từng loại bệnh
+            # =================================
+            # COUNT DETECTIONS
+            # =================================
+
             counts = {
                 "Rice Blast": 0,
                 "Brown Spot": 0
             }
 
             for box in result.boxes:
-
                 class_id = int(box.cls[0])
                 class_name = result.names[class_id]
 
                 if class_name in counts:
                     counts[class_name] += 1
 
-            # Hiển thị thống kê
+            # =================================
+            # STATISTICS
+            # =================================
+
             col1, col2, col3 = st.columns(3)
 
             col1.metric(
-                "Tổng số vùng phát hiện",
+                "Tổng vùng phát hiện",
                 len(result.boxes)
             )
 
@@ -159,14 +286,18 @@ if uploaded_file is not None:
                 counts["Brown Spot"]
             )
 
-            # Chi tiết từng vùng
+            # =================================
+            # DETECTION DETAILS
+            # =================================
+
             st.divider()
-            st.subheader("📋 CHI TIẾT NHẬN DIỆN")
+            st.subheader("📋 Chi tiết nhận diện")
 
             if len(result.boxes) == 0:
 
                 st.warning(
-                    "Không phát hiện vùng bệnh nào trong ảnh."
+                    "Không phát hiện vùng bệnh nào trong ảnh. "
+                    "Điều này không đảm bảo lá lúa hoàn toàn khỏe mạnh."
                 )
 
             else:
@@ -190,8 +321,21 @@ if uploaded_file is not None:
         st.error("Có lỗi xảy ra khi xử lý ảnh.")
         st.exception(e)
 
+else:
+    st.info(
+        "Hãy tải ảnh lá lúa lên để bắt đầu phân tích."
+    )
+
+# =====================================
+# FOOTER
+# =====================================
+
 st.divider()
 
-st.caption(
-    "SMART RICE AI | YOLO11 | Rice Leaf Disease Detection"
-)
+st.markdown("""
+<div style="text-align:center; color:#64806a; padding:15px;">
+    <b>🌾 SMART RICE AI</b><br>
+    YOLO11 | Rice Leaf Disease Detection<br>
+    Công cụ hỗ trợ nhận diện bệnh trên lá lúa
+</div>
+""", unsafe_allow_html=True)
