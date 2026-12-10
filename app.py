@@ -22,11 +22,13 @@ MODEL_PATH = Path(__file__).parent / "best.pt"
 # =====================================
 
 
+
 st.markdown("""
 <style>
+    /* MAIN BACKGROUND */
     .stApp {
-        background: #ffffff;
-        color: #111827;
+        background: #080D18;
+        color: #FFFFFF;
     }
 
     .main .block-container {
@@ -35,35 +37,40 @@ st.markdown("""
         padding-bottom: 3rem;
     }
 
+    /* TEXT */
+    h1, h2, h3, h4, p, label,
+    .stMarkdown, .stCaption {
+        color: #FFFFFF;
+    }
+
+    [data-testid="stMarkdownContainer"] p {
+        color: #E5E7EB;
+    }
+
     /* HEADER */
     .hero {
-        background: linear-gradient(120deg, #111827, #14532d, #2563eb);
+        background: linear-gradient(120deg, #111827, #14532d, #1d4ed8);
         padding: 38px 32px;
         border-radius: 20px;
-        color: #ffffff;
+        color: #FFFFFF;
         margin-bottom: 28px;
-        border: 1px solid #26364a;
-        box-shadow: 0 8px 28px rgba(37, 99, 235, 0.15);
+        border: 1px solid #2563EB;
+        box-shadow: 0 8px 30px rgba(37, 99, 235, 0.18);
     }
 
     .hero h1 {
-        color: #ffffff;
+        color: #FFFFFF;
         font-size: 40px;
         font-weight: 800;
     }
 
     .hero p {
-        color: #e5e7eb;
-        font-size: 16px;
+        color: #F3F4F6;
     }
 
-    /* HEADINGS */
-    h1, h2, h3, p, label {
-        color: #111827;
-    }
-
+    /* SECTION TITLES */
     .section-title {
-        color: #15803d;
+        color: #4ADE80;
         font-size: 23px;
         font-weight: 800;
         margin-top: 15px;
@@ -71,71 +78,108 @@ st.markdown("""
 
     /* DISEASE CARDS */
     .disease-card {
-        background: #ffffff;
-        border: 1px solid #dbeafe;
-        border-left: 5px solid #15803d;
+        background: #111827;
+        border: 1px solid #334155;
+        border-left: 5px solid #22C55E;
         border-radius: 15px;
         padding: 22px;
         min-height: 135px;
-        box-shadow: 0 4px 15px rgba(17, 24, 39, 0.06);
+        box-shadow: 0 5px 18px rgba(0,0,0,0.25);
     }
 
     .disease-card h3 {
-        color: #15803d;
+        color: #4ADE80;
     }
 
     .disease-card p {
-        color: #374151;
+        color: #F9FAFB;
     }
 
     /* BUTTON */
     div.stButton > button {
-        background: linear-gradient(100deg, #15803d, #2563eb);
-        color: white;
+        background: linear-gradient(100deg, #15803D, #2563EB);
+        color: #FFFFFF !important;
         border: none;
         border-radius: 10px;
         min-height: 48px;
         font-weight: 700;
-        transition: 0.2s;
     }
 
     div.stButton > button:hover {
-        background: linear-gradient(100deg, #166534, #1d4ed8);
-        color: white;
-        box-shadow: 0 5px 18px rgba(37, 99, 235, 0.2);
+        background: linear-gradient(100deg, #166534, #1D4ED8);
+        color: #FFFFFF !important;
     }
 
     /* UPLOADER */
     [data-testid="stFileUploader"] {
-        background: #f8fafc;
-        border: 1px dashed #2563eb;
+        background: #111827;
+        border: 1px dashed #3B82F6;
         border-radius: 14px;
         padding: 15px;
+        color: #FFFFFF;
+    }
+
+    [data-testid="stFileUploader"] * {
+        color: #FFFFFF !important;
     }
 
     /* METRICS */
     [data-testid="stMetric"] {
-        background: #f8fafc;
-        border: 1px solid #dbeafe;
+        background: #111827;
+        border: 1px solid #334155;
         padding: 16px;
         border-radius: 14px;
     }
 
+    [data-testid="stMetricLabel"],
+    [data-testid="stMetricLabel"] p {
+        color: #E5E7EB !important;
+    }
+
     [data-testid="stMetricValue"] {
-        color: #15803d;
+        color: #4ADE80 !important;
         font-weight: 800;
     }
 
     /* EXPANDER */
     [data-testid="stExpander"] {
-        background: #ffffff;
-        border: 1px solid #dbeafe;
+        background: #111827;
+        border: 1px solid #334155;
         border-radius: 12px;
     }
 
+    [data-testid="stExpander"] summary,
+    [data-testid="stExpander"] summary p {
+        color: #FFFFFF !important;
+    }
+
+    [data-testid="stExpander"] div {
+        color: #FFFFFF;
+    }
+
+    /* INPUTS */
+    input, textarea {
+        background: #111827 !important;
+        color: #FFFFFF !important;
+    }
+
     /* SLIDER */
-    [data-testid="stSlider"] [role="slider"] {
-        background: #15803d;
+    [data-testid="stSlider"] {
+        color: #FFFFFF;
+    }
+
+    [data-testid="stSlider"] p {
+        color: #FFFFFF !important;
+    }
+
+    /* ALERTS */
+    [data-testid="stAlert"] p {
+        color: #FFFFFF !important;
+    }
+
+    /* DIVIDER */
+    hr {
+        border-color: #334155;
     }
 
     /* FOOTER */
@@ -144,6 +188,7 @@ st.markdown("""
     }
 </style>
 """, unsafe_allow_html=True)
+
 
 
 # =====================================
