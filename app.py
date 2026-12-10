@@ -143,6 +143,45 @@ hr {
 footer {
     visibility: hidden;
 }
+footer {
+    visibility: hidden;
+}
+
+/* FIX GIAO DIỆN ĐIỆN THOẠI */
+
+/* Chữ trong thông báo */
+[data-testid="stAlert"] p {
+    color: #111827 !important;
+}
+
+/* Chữ trong khu vực tải ảnh */
+[data-testid="stFileUploader"] section,
+[data-testid="stFileUploader"] small,
+[data-testid="stFileUploader"] button {
+    color: #111827 !important;
+}
+
+/* Tối ưu màn hình nhỏ */
+@media (max-width: 768px) {
+    .main .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        padding-top: 1rem;
+    }
+
+    .hero {
+        padding: 24px 18px;
+    }
+
+    .hero h1, h1 {
+        font-size: 28px !important;
+    }
+
+    h2 {
+        font-size: 23px !important;
+    }
+}
+</style>
 </style>
 """, unsafe_allow_html=True)
 
