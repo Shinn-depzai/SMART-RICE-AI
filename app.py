@@ -89,7 +89,8 @@ if uploaded_file is not None:
 
     try:
         image = Image.open(uploaded_file).convert("RGB")
-
+        st.write("IMAGE SIZE:", image.size)
+        st.write("IMAGE MODE:", image.mode)
         st.subheader("Ảnh đầu vào")
         st.image(
             image,
@@ -102,8 +103,9 @@ if uploaded_file is not None:
             with st.spinner("AI đang phân tích ảnh..."):
 
                 results = model.predict(
-                    source=np.array(image),
+                    source=image,
                     conf=confidence,
+                    imgsz=640,
                     device="cpu",
                     verbose=False
                 )
