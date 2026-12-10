@@ -1,6 +1,6 @@
 
 from pathlib import Path
-
+from datetime import datetime
 import streamlit as st
 from PIL import Image
 from ultralytics import YOLO
@@ -157,7 +157,8 @@ nav = st.radio(
         "🏠 Trang chủ",
         "🔍 Nhận diện",
         "📚 Cẩm nang",
-        "ℹ️ Giới thiệu"
+        "ℹ️ Giới thiệu",
+        "🕘 Lịch sử"
     ],
     horizontal=True,
     label_visibility="collapsed"
@@ -294,7 +295,17 @@ elif nav == "🔍 Nhận diện":
                         )
 
                     result = results[0]
-
+                    st.session_state.history.append({
+                        "time": datetime.now().strftime("%d/%m/%Y %H:%M:%S"),
+                        "rice_blast": sum(
+                            1 for box in result.boxes
+                            if result.names[int(box.cls[0])] == "Rice Blast"
+                        ),
+                        "brown_spot": sum(
+                            1 for box in result.boxes
+                            if result.names[int(box.cls[0])] == "Brown Spot"
+                        )
+                    })
                     annotated = result.plot()
 
                     annotated_image = Image.fromarray(
@@ -417,7 +428,27 @@ elif nav == "📚 Cẩm nang":
         "không thay thế chẩn đoán của cán bộ chuyên môn."
     )
 
+# =====================================
+# PAGE 5: HISTORY
+# =====================================
 
+elif nav == "🕘 Lịch sử":
+
+    st.header("🕘 LỊCH SỬ NHẬN DIỆN")
+
+    if not st.session_state.history:
+        st.info("Chưa có lịch sử nhận diện.")
+    else:
+        for i, item in enumerate(
+            reversed(st.session_state.history), start=1
+        ):
+            st.markdown(f"""
+            **Lần {i}**
+            - Thời gian: {item['time']}
+            - Rice Blast: {item['rice_blast']}
+            - Brown Spot: {item['brown_spot']}
+            """)
+            st.divider()
 # =====================================
 # PAGE 4: ABOUT
 # =====================================
