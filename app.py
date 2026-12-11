@@ -22,6 +22,42 @@ MODEL_PATH = Path(__file__).parent / "best.pt"
 # =====================================
 
 st.markdown("""
+
+/* =====================================
+   FIX TEXT COLOR - DARK BACKGROUND
+===================================== */
+
+/* Các thông báo info của Streamlit */
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] div {
+    color: #E2E8F0 !important;
+}
+
+/* Dòng hướng dẫn tải ảnh */
+[data-testid="stFileUploader"] p,
+[data-testid="stFileUploader"] label,
+[data-testid="stFileUploader"] small {
+    color: #F1F5F9 !important;
+}
+
+/* Nội dung thông báo và văn bản thường */
+.stMarkdown p,
+.stMarkdown li {
+    color: #E2E8F0;
+}
+
+/* Nội dung lịch sử nhận diện */
+.stMarkdown strong {
+    color: #FFFFFF !important;
+}
+
+/* Chữ trong các hộp thông báo */
+[data-testid="stAlert"] {
+    background-color: #172337 !important;
+    border: 1px solid #334155 !important;
+    border-radius: 10px;
+}
+
 <style>
 .stApp {
     background: #080D18;
