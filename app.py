@@ -75,6 +75,24 @@ h1, h2, h3, h4, p, label {
 }
 
 .hero {
+st.markdown("""
+<style>
+.stApp {
+    background: #080D18;
+    color: #FFFFFF;
+}
+
+.main .block-container {
+    max-width: 1150px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+h1, h2, h3, h4, p, label {
+    color: #FFFFFF;
+}
+
+.hero {
     background: linear-gradient(120deg, #111827, #14532d, #1d4ed8);
     padding: 38px 32px;
     border-radius: 20px;
@@ -133,7 +151,7 @@ div.stButton > button {
 }
 
 [data-testid="stFileUploader"] * {
-    color: #FFFFFF !important;
+    color: #F1F5F9 !important;
 }
 
 [data-testid="stMetric"] {
@@ -163,12 +181,35 @@ div.stButton > button {
     color: #FFFFFF !important;
 }
 
-input, textarea {
-    background: #111827 !important;
-    color: #FFFFFF !important;
+/* SỬA MÀU CHỮ THÔNG BÁO */
+[data-testid="stAlert"] {
+    background-color: #172337 !important;
+    border: 1px solid #334155 !important;
+    border-radius: 10px;
 }
 
-[data-testid="stAlert"] p {
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] div {
+    color: #F1F5F9 !important;
+}
+
+/* SỬA MÀU CHỮ KHU VỰC UPLOAD */
+[data-testid="stFileUploader"] p,
+[data-testid="stFileUploader"] label,
+[data-testid="stFileUploader"] small,
+[data-testid="stFileUploader"] section {
+    color: #F1F5F9 !important;
+}
+
+/* CHỮ LỊCH SỬ */
+.stMarkdown p,
+.stMarkdown li,
+.stMarkdown strong {
+    color: #E2E8F0;
+}
+
+input, textarea {
+    background: #111827 !important;
     color: #FFFFFF !important;
 }
 
@@ -179,25 +220,8 @@ hr {
 footer {
     visibility: hidden;
 }
-footer {
-    visibility: hidden;
-}
 
-/* FIX GIAO DIỆN ĐIỆN THOẠI */
-
-/* Chữ trong thông báo */
-[data-testid="stAlert"] p {
-    color: #111827 !important;
-}
-
-/* Chữ trong khu vực tải ảnh */
-[data-testid="stFileUploader"] section,
-[data-testid="stFileUploader"] small,
-[data-testid="stFileUploader"] button {
-    color: #111827 !important;
-}
-
-/* Tối ưu màn hình nhỏ */
+/* GIAO DIỆN ĐIỆN THOẠI */
 @media (max-width: 768px) {
     .main .block-container {
         padding-left: 1rem;
@@ -218,7 +242,8 @@ footer {
     }
 }
 </style>
-</style>
+""", unsafe_allow_html=True)
+
 """, unsafe_allow_html=True)
 
 
