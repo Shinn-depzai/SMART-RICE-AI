@@ -17,64 +17,11 @@ st.set_page_config(
 
 MODEL_PATH = Path(__file__).parent / "best.pt"
 
+
 # =====================================
 # CUSTOM CSS
 # =====================================
 
-st.markdown("""
-
-/* =====================================
-   FIX TEXT COLOR - DARK BACKGROUND
-===================================== */
-
-/* Các thông báo info của Streamlit */
-[data-testid="stAlert"] p,
-[data-testid="stAlert"] div {
-    color: #E2E8F0 !important;
-}
-
-/* Dòng hướng dẫn tải ảnh */
-[data-testid="stFileUploader"] p,
-[data-testid="stFileUploader"] label,
-[data-testid="stFileUploader"] small {
-    color: #F1F5F9 !important;
-}
-
-/* Nội dung thông báo và văn bản thường */
-.stMarkdown p,
-.stMarkdown li {
-    color: #E2E8F0;
-}
-
-/* Nội dung lịch sử nhận diện */
-.stMarkdown strong {
-    color: #FFFFFF !important;
-}
-
-/* Chữ trong các hộp thông báo */
-[data-testid="stAlert"] {
-    background-color: #172337 !important;
-    border: 1px solid #334155 !important;
-    border-radius: 10px;
-}
-
-<style>
-.stApp {
-    background: #080D18;
-    color: #FFFFFF;
-}
-
-.main .block-container {
-    max-width: 1150px;
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-}
-
-h1, h2, h3, h4, p, label {
-    color: #FFFFFF;
-}
-
-.hero {
 st.markdown("""
 <style>
 .stApp {
@@ -181,7 +128,6 @@ div.stButton > button {
     color: #FFFFFF !important;
 }
 
-/* SỬA MÀU CHỮ THÔNG BÁO */
 [data-testid="stAlert"] {
     background-color: #172337 !important;
     border: 1px solid #334155 !important;
@@ -193,23 +139,17 @@ div.stButton > button {
     color: #F1F5F9 !important;
 }
 
-/* SỬA MÀU CHỮ KHU VỰC UPLOAD */
-[data-testid="stFileUploader"] p,
-[data-testid="stFileUploader"] label,
-[data-testid="stFileUploader"] small,
-[data-testid="stFileUploader"] section {
-    color: #F1F5F9 !important;
+input, textarea {
+    background: #111827 !important;
+    color: #FFFFFF !important;
 }
 
-/* CHỮ LỊCH SỬ */
 .stMarkdown p,
-.stMarkdown li,
-.stMarkdown strong {
+.stMarkdown li {
     color: #E2E8F0;
 }
 
-input, textarea {
-    background: #111827 !important;
+.stMarkdown strong {
     color: #FFFFFF !important;
 }
 
@@ -242,8 +182,6 @@ footer {
     }
 }
 </style>
-""", unsafe_allow_html=True)
-
 """, unsafe_allow_html=True)
 
 
